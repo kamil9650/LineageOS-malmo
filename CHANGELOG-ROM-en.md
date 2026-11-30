@@ -5,8 +5,9 @@
 **Work window covered:** 2026-10-20 (device tree import) → 2026-11-27
 **Status:** daily-driver capable; camera post-processing and SELinux enforcement still open
 
-LineageOS-24.0-20261127-UNOFFICIAL-malmo
+---
 
+LineageOS-24.0-20261127-UNOFFICIAL-malmo
 ---
 
 ## Highlights
@@ -132,16 +133,20 @@ LineageOS-24.0-20261127-UNOFFICIAL-malmo
 - **Display patches** (`0001` allocator, `0002` gralloc) must be re-applied after every `repo sync`.
 - **VINTF**: `IDrmFactory/wfdhdcp` is declared with no service behind it (~2200 log lines, one ANR) — manifest cleanup pending.
 
+---
 
 LineageOS-24.0-20261129-UNOFFICIAL-malmo
+---
 
-Timeline: Oct 20 device tree import → Nov 19/23 bring-up (VINTF, audio, fingerprint, camera, recovery, Dolby) → Nov 27 refresh rate/UI → Nov 28 UDFPS, 3rd camera, status chips, BT → Nov 29 Camera5 with macro and final build.
-Base
+**Timeline:** Oct 20 device tree import → Nov 19/23 bring-up (VINTF, audio, fingerprint, camera, recovery, Dolby) → Nov 27 refresh rate/UI → Nov 28 UDFPS, 3rd camera, status chips, BT → Nov 29 Camera5 with macro and final build.
+
+## Base
 - Full A17 device tree for malmo (SM6375, A/B), overlays, sepolicy, VINTF, recovery, and OTA.
 - OSS Kernel 6.1.145-Mantecado; ACK 6.1.182 merge verified (KMI 501/501).
 - Recovery with charging/USB/touch modules and lz4 ramdisk ≤ 19.6 MB.
 - VINTF fixed for FCM 8 (AIDL allocator, deprecated HIDL removed).
-Display & UI
+  
+## Display & UI
 - Adaptive refresh rate: 120 Hz on touch, 60 Hz after 2.5s idle; 60 Hz on lock screen.
 - Background blur set to 70 px, lock screen margins/text set to 16 dp.
 - 25 visual assets restored from A17 (notifications, power menu, fingerprint icon, etc.).
@@ -149,34 +154,40 @@ Display & UI
 - Status chips: VoLTE/VoWiFi and "island".
 - DPPS: fixed error -95 (dynamic FPS off); powerhint cleaned of 128 failed WALT writes.
 - Fixed display panel getting stuck at 90 Hz.
-Fingerprint
+  
+## Fingerprint
 - Native fodbridge: local HBM via binder to panel + touch_down/up via netlink; 150 ms debounce.
 - UdfpsTouchState and sys.udfps.active/touch so the icon only reacts when touched.
 - sys.udfps.active/touch driven from SystemUI; 400 ms HBM.
-Camera
+  
+## Camera
 - Wide/macro exposed: ro.vendor.qti.va_aosp.support=1, id 2.
 - Camera5 port (com.motorola.camera5 10.0.57.91), set as sole camera app; Camera4/Aperture disabled.
 - True 0.5× with wide lens (3264×2448, ~1.66 mm).
 - New macro mode: 4 types / 3 physical cameras, BACK_MACRO on id 2, MACRO_MODE_WITH_WIDE=1.515, flower icon, and dex patch (Setting.getSupportedValues + CacheBehavior.getKey). Macro photo 3264×2448, 1.7 mm, 1.5× zoom.
 - Limitations: HAL does not expose 4K; macro is manual; portrait mode lacks MCF bokeh.
-Audio / BT
+  
+## Audio / BT
 - Dolby 3.7 (DAP active) with pregain / Volume Leveler loop mitigation.
 - A2DP AOSP HAL v2: BT audio policy fixed; earbuds working on SBC.
 - Audio policy, effects, and media profiles tuned; AAC intact.
-Telephony
+  
+## Telephony
 - VoLTE/VoWiFi via TelephonyOverlayMalmo (org.codeaurora.ims).
 - CarrierConfig supporting 99 carriers, VoWiFi/VoLTE icons and status.
 - IMS boot fix; IMS calls verified (DIALING → ALERTING → ACTIVE).
-Kernel / Performance
+  
+## Kernel / Performance
 - OSS Kernel 6.1.145 on MMI base with compatible KMI.
 - Scheduler/mm patches (Sultan/CASS on separate branches), WALT/powerhint fixed.
 - Stock zram/moto_swap; vanilla zram.ko removed.
 - BBR and 3-finger gestures: pending.
-Apps / Cleanup
+  
+## Apps / Cleanup
 - Camera5 as the only camera.
 - malmo Settings/SystemUI/Framework overlays.
-Build / OTA
+  
+## Build / OTA
 - Signed ZIP: lineage-24.0-20261129-UNOFFICIAL-malmo.zip (1.3 GB).
 - Camera5 macro verified inside product.img (/priv-app/MotCamera5-malmo/…, md5 5c31de39…).
 - Installable via Lineage Local Updater or adb sideload.
-————
