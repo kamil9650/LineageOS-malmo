@@ -35,6 +35,11 @@
 - VoLTE/VoWiFi: Carrier configuration and IMS integration are included, but functionality still requires testing across different carriers and regional variants.
 - Bluetooth codecs: SBC playback verified; AAC and other codec combinations require further testing.
 - Local Updater: End-to-end OTA installation requires verification.
+- 5G status indicator: The 5G indicator intermittently disappears. A potential fix has been implemented but remains unverified.
+- Fingerprint sensor: Fingerprint enrollment is accessible, but the scanner does not detect touches reliably.
+- Double tap to wake: The feature is not working.
+- Front camera: Video recording does not work in the built-in Camera app, although it works in a third-party camera app.
+- USB tethering: USB tethering is not working.
 
 ## Additional Notes:
 - Kernel performance: Sultan/CASS scheduler and memory-management patches are maintained on separate development branches and are not confirmed as part of this final build.
