@@ -53,3 +53,4 @@
 - OTA: Signed ZIP: lineage-24.0-20261129-UNOFFICIAL-malmo.zip (approximately 1.3 GB). ADB sideload installation is supported; Local Updater requires end-to-end testing.
 - Camera package verification: Camera5 macro integration verified inside product.img at /priv-app/MotCamera5-malmo/… (MD5: 5c31de39…).
 For a complete list of technical changes, fixes, implementation details, and remaining issues, please refer to the attached CHANGELOG-ROM-en.md.
+- Keyboard: The issue may be caused by the stock keyboard (developer's assessment).
