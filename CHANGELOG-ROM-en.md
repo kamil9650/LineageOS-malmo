@@ -191,3 +191,58 @@ LineageOS-24.0-20261129-UNOFFICIAL-malmo
 - Signed ZIP: lineage-24.0-20261129-UNOFFICIAL-malmo.zip (1.3 GB).
 - Camera5 macro verified inside product.img (/priv-app/MotCamera5-malmo/…, md5 5c31de39…).
 - Installable via Lineage Local Updater or adb sideload.
+
+---
+
+LineageOS-24.0-20261201-UNOFFICIAL-malmo
+---
+
+**Timeline:** Oct 20 device tree import → Nov 19/23 bring-up (VINTF, audio, fingerprint, camera, recovery, Dolby) → Nov 27 refresh rate/UI → Nov 28 UDFPS, 3rd camera, status chips, BT → Nov 29 Camera5 with macro and final build → Dec 01 Kernel update and various fixes.
+
+## Base
+- Android 17 device tree for malmo (SM6375, A/B), overlays, sepolicy, VINTF, recovery and OTA.
+- Prebuilt kernel 6.1.172-Mantecado (OSS) with BBR compiled in (CONFIG_TCP_CONG_BBR=y).
+- Recovery with load/USB/touch modules, LZ4 ramdisk ≤ 19.6 MB.
+- VINTF FCM 8 fixed (allocator AIDL).
+  
+## Display & UI
+- Adaptive refresh: 120 Hz on touch, 60 Hz after 2.5 s; 60 Hz on the lock screen.
+- 70 px background blur and 16 dp lock-screen text/margins; 25 A17 visual resources restored.
+- UDFPS icon always visible, 16 % background, highlighted on touch.
+- VoLTE/VoWiFi chips and the "island"; DPPS without -95; powerhint without failed WALT writes.
+  
+## Fingerprint
+- Native fodbridge: local HBM over binder + touch_down/up over netlink, 150 ms debounce.
+- UdfpsTouchState / sys.udfps.* drive the icon.
+  
+## Camera
+- Wide/macro exposed (ro.vendor.qti.va_aosp.support=1, id 2).
+- Camera5 (com.motorola.camera5 10.0.57.91) as the main camera; real 0.5× (3264×2448, ~1.66 mm).
+- Macro: 4 types / 3 physical cameras, BACK_MACRO on id 2, MACRO_MODE_WITH_WIDE=1.515, flower icon and dex patch. Macro photo 3264×2448, 1.7 mm, 1.5× zoom.
+- Limitations: HAL has no 4K; manual macro; portrait without MCF bokeh
+  
+## Audio / Bluetooth
+- Dolby 3.7 (DAP) with pregain-loop / Volume Leveler mitigation.
+- A2DP AOSP HAL v2; earbuds on SBC; audio policy, media profiles and AAC intact
+  
+## Telephony
+- VoLTE/VoWiFi via TelephonyOverlayMalmo (org.codeaurora.ims).
+- CarrierConfig with 99 operators, icons and VoWiFi/VoLTE status; IMS boot fix; IMS call verified.
+  
+## Kernel / network
+- Kernel 6.1.172 with BBR (tcp_bbr) and fq_codel.
+- malmo_tuning.sh enables BBR and scheduler/network tuning at boot.
+- ACK 6.1.182 merge verified (KMI 501/501) on a separate branch.
+  
+## Apps / system
+- Camera5 and Moto apps from the vendor; malmo overlays; Settings/SystemUI/Framework tuned.
+- 
+## OTA
+- Signed ZIP lineage-24.0-20261201-UNOFFICIAL-malmo.zip (1.3 GB).
+- Camera5 macro verified inside product.img (/priv-app/MotCamera5-malmo/, md5 5c31de39…).
+  
+## Pending / limitations
+- SELinux: the build ships androidboot.selinux=enforcing; the installed ROM is still Permissive — pending flash and AVC validation.
+- BBR: compiled into the 6.1.172 kernel; pending flash and measurement.
+- 3-finger gestures: not integrated; the port uses Lineage MotoActions (back-tap, double-tap, pick-up, chop/twist).
+- 4K: the HAL does not expose it; manual macro; portrait without MCF bokeh.
