@@ -21,7 +21,6 @@
 - Dolby Atmos: Retained the Dolby 3.7 DAP audio stack with pregain-loop and Volume Leveler mitigation.
 
 ## Known Issues:
-- Camera: The HAL does not expose 4K video recording.
 - Macro mode: Macro photography currently requires manual activation.
 - Portrait mode: MCF-based bokeh processing is unavailable.
 - Dynamic FPS: DPPS-based dynamic FPS remains unverified. The unsupported implementation has been worked around to avoid error -95.
