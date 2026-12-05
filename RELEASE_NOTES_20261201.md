@@ -10,6 +10,7 @@
 - VoLTE / VoWiFi: Expanded CarrierConfig support to 99 operators, including status indicators and IMS configuration.
 - Camera: Continued Camera5 integration with native macro mode and physical ultrawide camera support.
 - Recovery: Updated recovery with charging, USB and touchscreen kernel modules.
+- eSIM: Verified eSIM functionality on the Moto G85.
 
 ## Fixed Bugs:
 - Fingerprint handling: Improved local HBM activation and fingerprint touch event handling through native fodbridge integration.
