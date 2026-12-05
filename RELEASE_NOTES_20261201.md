@@ -11,6 +11,7 @@
 - Camera: Continued Camera5 integration with native macro mode and physical ultrawide camera support.
 - Recovery: Updated recovery with charging, USB and touchscreen kernel modules.
 - eSIM: Verified eSIM functionality.
+- Wear OS: Bluetooth pairing and connection with the phone verified.
 
 ## Fixed Bugs:
 - Fingerprint handling: Improved local HBM activation and fingerprint touch event handling through native fodbridge integration.
