@@ -36,6 +36,7 @@
 - Front camera: Video recording does not work in the built-in Camera app, although it works in a third-party camera app.
 - USB tethering: USB tethering is not working.
 - Three-finger gestures: Not yet integrated.
+- Battery: No notification for low or critical battery levels.
 
 ## Additional Notes:
 - Kernel performance: Sultan/CASS scheduler and memory-management patches are maintained on separate development branches and are not confirmed as part of this final build.
