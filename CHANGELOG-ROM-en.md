@@ -246,3 +246,17 @@ LineageOS-24.0-20261201-UNOFFICIAL-malmo
 - BBR: compiled into the 6.1.172 kernel; pending flash and measurement.
 - 3-finger gestures: not integrated; the port uses Lineage MotoActions (back-tap, double-tap, pick-up, chop/twist).
 - 4K: the HAL does not expose it; manual macro; portrait without MCF bokeh.
+
+---
+
+## LineageOS-24.0-20261216-UNOFFICIAL-malmo
+
+## What's New:
+- Based on Motorola Sedona.
+- Includes the same optimizations as other supported devices.
+- JioV fully working, thanks to Ivan.
+- Initial Moto G85 (malmo) bring-up by Niyush.
+
+## Fixed Bugs:
+- Attempted fix for Goodix FOD.
+- Fixed microphone issues.
