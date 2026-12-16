@@ -262,5 +262,5 @@ LineageOS-24.0-20261201-UNOFFICIAL-malmo
 - The original kernel version has been restored: 6.1.145.
 
 ## Fixed Bugs:
-- Attempted fix for Goodix FOD.
+- Attempted fix for Goodix FOD (fingerprint).
 - Fixed microphone issues.
