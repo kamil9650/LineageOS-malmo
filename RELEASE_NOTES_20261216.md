@@ -5,6 +5,7 @@
 - Includes the same optimizations as other supported devices.
 - JioV fully working, thanks to Ivan.
 - Initial Moto G85 (malmo) bring-up by Niyush.
+- Functional OTA updates.
 
 ## Fixed Bugs:
 - Attempted fix for Goodix FOD.
