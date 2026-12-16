@@ -6,6 +6,9 @@
 - JioV fully working, thanks to Ivan.
 - Initial Moto G85 (malmo) bring-up by Niyush.
 - Functional OTA updates.
+- Dolby Atmos removed.
+- Moto Camera removed.
+- The original kernel version has been restored: 6.1.145.
 
 ## Fixed Bugs:
 - Attempted fix for Goodix FOD.
