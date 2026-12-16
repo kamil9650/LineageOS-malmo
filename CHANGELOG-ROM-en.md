@@ -257,6 +257,9 @@ LineageOS-24.0-20261201-UNOFFICIAL-malmo
 - JioV fully working, thanks to Ivan.
 - Initial Moto G85 (malmo) bring-up by Niyush.
 - OTA updates should work.
+- Dolby Atmos removed.
+- Moto Camera removed.
+- The original kernel version has been restored: 6.1.145.
 
 ## Fixed Bugs:
 - Attempted fix for Goodix FOD.
