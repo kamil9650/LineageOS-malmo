@@ -256,6 +256,7 @@ LineageOS-24.0-20261201-UNOFFICIAL-malmo
 - Includes the same optimizations as other supported devices.
 - JioV fully working, thanks to Ivan.
 - Initial Moto G85 (malmo) bring-up by Niyush.
+- OTA updates should work.
 
 ## Fixed Bugs:
 - Attempted fix for Goodix FOD.
