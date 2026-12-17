@@ -1,6 +1,7 @@
 # LineageOS-24.0-20261216-UNOFFICIAL-malmo
 
 ## What's New:
+- Updated security patches to December 2026.
 - Based on Motorola Sedona.
 - Includes the same optimizations as other supported devices.
 - JioV fully working, thanks to Ivan.
