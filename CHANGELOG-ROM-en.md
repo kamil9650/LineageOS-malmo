@@ -261,6 +261,7 @@ LineageOS-24.0-20261201-UNOFFICIAL-malmo
 - Dolby Atmos removed.
 - Moto Camera removed.
 - The original kernel version has been restored: 6.1.145.
+- Improved battery management.
 
 ## Fixed Bugs:
 - Attempted fix for Goodix FOD (fingerprint).
